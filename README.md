@@ -7,7 +7,15 @@ Given a table of SDWIS treatment records (one row per process instance per submi
 ## Repository structure
 
 ```
-EPATreatmentData/├── .gitignore├── .python-version├── pyproject.toml├── README.md└── src/    └── sdwis_treatment_pivot/        ├── __init__.py     # Core logic: build_instance_panel()        └── cli.py          # CLI entry point
+EPATreatmentData/
+├── .gitignore
+├── .python-version
+├── pyproject.toml
+├── README.md
+└── src/
+    └── sdwis_treatment_pivot/
+        ├── __init__.py     # Core logic: build_instance_panel()
+        └── cli.py          # CLI entry point
 ```
 
 ## Installation
@@ -21,7 +29,8 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 Then install dependencies:
 
 ```bash
-cd EPATreatmentDatauv sync
+cd EPATreatmentData
+uv sync
 ```
 
 ## Usage
@@ -47,7 +56,11 @@ uv run sdwis-pivot -q input.parquet output.parquet
 ### Python API
 
 ```python
-import pandas as pdfrom sdwis_treatment_pivot import build_instance_paneldf = pd.read_parquet("treatment_records.parquet")panel = build_instance_panel(df, verbose=False)
+import pandas as pd
+from sdwis_treatment_pivot import build_instance_panel
+
+df = pd.read_parquet("treatment_records.parquet")
+panel = build_instance_panel(df, verbose=False)
 ```
 
 ## Background: why naive submission presence is wrong
